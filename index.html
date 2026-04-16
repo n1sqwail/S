@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة الوتين - عهد وائل وإسراء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff1493; --dark: #0b0b0b; --soft-pink: #fff0f5; }
+        body { margin: 0; background: var(--dark); color: #333; font-family: 'Tajawal', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        
+        .main-card { background: #fff; width: 90%; max-width: 550px; padding: 40px; border-radius: 50px; border: 12px solid var(--pink); position: relative; z-index: 10; text-align: center; max-height: 85vh; overflow-y: auto; box-shadow: 0 0 80px rgba(255, 20, 147, 0.8); }
+
+        .start-screen { display: flex; flex-direction: column; align-items: center; gap: 25px; }
+        .start-title { font-family: 'Amiri', serif; font-size: 3.5rem; color: var(--pink); margin: 0; text-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+        .start-sub { font-size: 1.3rem; color: #444; line-height: 1.8; }
+
+        .heart { position: fixed; color: var(--pink); font-size: 24px; pointer-events: none; animation: rain 3.5s linear infinite; top: -10%; z-index: 1; }
+        @keyframes rain { to { transform: translateY(110vh) rotate(360deg); } }
+
+        .date-picker { display: flex; justify-content: center; gap: 12px; margin: 25px 0; background: var(--soft-pink); padding: 20px; border-radius: 25px; border: 3px solid var(--pink); }
+        .wheel-col select { padding: 14px; border-radius: 15px; border: 3px solid var(--pink); font-family: 'Tajawal'; font-weight: bold; font-size: 1.1rem; outline: none; cursor: pointer; transition: 0.3s; }
+        .wheel-col select:focus { background: var(--pink); color: #fff; }
+
+        .input-style { width: 88%; padding: 20px; border: 4px solid var(--pink); border-radius: 25px; font-family: 'Tajawal'; font-size: 1.4rem; text-align: center; outline: none; margin-bottom: 15px; color: var(--pink); box-shadow: inset 0 2px 5px rgba(0,0,0,0.1); }
+
+        #question { font-size: 1.7rem; font-weight: bold; color: #222; margin-bottom: 35px; line-height: 1.6; min-height: 90px; }
+        .btn { background: var(--pink); color: #fff; border: none; padding: 20px; border-radius: 30px; cursor: pointer; font-weight: bold; font-size: 1.3rem; transition: 0.4s; width: 100%; margin-bottom: 15px; box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4); }
+        .btn:hover { transform: translateY(-5px) scale(1.02); background: #e01282; box-shadow: 0 12px 25px rgba(255, 20, 147, 0.6); }
+        
+        .feedback { min-height: 80px; color: #d81b60; font-size: 1.2rem; margin-top: 20px; font-weight: bold; line-height: 1.5; font-style: italic; }
+        .poem-area { font-family: 'Amiri', serif; font-size: 2rem; line-height: 3; padding: 30px; color: #222; text-align: center; display: none; background: #fffcfd; border-radius: 30px; }
+        
+        .hidden { display: none !important; }
+        .progress-bar { width: 100%; height: 12px; background: #eee; border-radius: 6px; margin-bottom: 35px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--pink), #ff69b4); width: 0%; transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div id="start-screen" class="start-screen">
+        <h1 class="start-title">مملكة الوتين</h1>
+        <p class="start-sub">يا عيون وائل.. يا روحي ويا كل أولوياتي..<br>60 عهداً بانتظاركِ، هل تذكرين تفاصيلنا؟</p>
+        <button class="btn" onclick="initiateGame()">ابدئي رحلة الوفاء يا وتيني ✨</button>
+    </div>
+
+    <div id="game-screen" class="hidden">
+        <div class="progress-bar"><div id="prog-fill" class="progress-fill"></div></div>
+        <div id="question"></div>
+        
+        <div id="date-area" class="hidden">
+            <div class="date-picker">
+                <select id="day"></select>
+                <select id="month"></select>
+                <select id="year"></select>
+            </div>
+            <button class="btn" onclick="processDate()">تأكيد التاريخ 🌸</button>
+        </div>
+
+        <div id="write-area" class="hidden">
+            <input type="text" id="user-input" class="input-style" placeholder="اكتبي من قلبكِ...">
+            <button class="btn" onclick="processWrite()">تأكيد النبض ✨</button>
+        </div>
+
+        <div id="options-area" class="hidden"></div>
+        
+        <div id="feedback" class="feedback"></div>
+        <button id="hint-btn" class="btn hidden" style="background:#444; margin-top:10px" onclick="fetchHint()">طلب تلميح من وائل 💡</button>
+    </div>
+
+    <div id="final-screen" class="hidden">
+        <div class="poem-area" id="poem-text">
+            أنتِ الوتينُ ونبضُ القلبِ ما حيِيا
+            يا جنةً في دروبِ العمرِ تُعطينا
+            وائلٌ في هواكِ قد غدا غارقاً
+            وإسراءُ روحٌ بها نُسقى وتُسقينا
+            تعاهدنا على السراءِ والضراءِ دوماً
+            فأنتِ العمرُ، وأنتِ كلُّ أمانينا
+        </div>
+        <button class="btn" style="margin-top:25px" onclick="location.reload()">إعادة العهد للأبد 🔄</button>
+    </div>
+</div>
+
+<script>
+    let currentIdx = 0;
+    let fails = 0;
+
+    const gameData = [
+        // 60 سؤالاً مختلفاً تماماً مرفقة بتفاصيل (تعليقات بخصوصية كود المساحة).
